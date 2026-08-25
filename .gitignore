@@ -1,0 +1,16 @@
+# Build and test output
+/bin/
+*.test
+*.out
+coverage.txt
+cover.html
+
+# Editor and OS noise
+.idea/
+.vscode/
+.DS_Store
+
+# Local workspace overrides, which must not be committed: they would point
+# builds at whatever happens to be checked out on one machine.
+go.work
+go.work.sum
