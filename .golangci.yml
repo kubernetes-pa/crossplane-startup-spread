@@ -1,0 +1,49 @@
+version: "2"
+
+linters:
+  enable:
+    - asasalint
+    - asciicheck
+    - bidichk
+    - contextcheck
+    - durationcheck
+    - errorlint
+    - exhaustive
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - nilnesserr
+    - prealloc
+    - revive
+    - unconvert
+    - unparam
+  settings:
+    gocritic:
+      enabled-tags:
+        - performance
+    revive:
+      rules:
+        # A library's exported surface is its documentation.
+        - name: exported
+  exclusions:
+    rules:
+      - linters:
+          - gosec
+          - unparam
+        path: _test\.go
+      # QF1008 wants the embedded field dropped from a selector. On a type
+      # embedding both TypeMeta and ListMeta that turns a call naming which
+      # one it means into a promoted method that does not.
+      - linters:
+          - staticcheck
+        text: 'QF1008:'
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/kubernetes-pa/crossplane-startup-spread
